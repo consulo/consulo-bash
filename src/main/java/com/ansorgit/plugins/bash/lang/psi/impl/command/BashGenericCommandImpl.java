@@ -18,6 +18,7 @@
 
 package com.ansorgit.plugins.bash.lang.psi.impl.command;
 
+import consulo.navigation.NavigateOptions;
 import com.ansorgit.plugins.bash.lang.psi.api.command.BashGenericCommand;
 import com.ansorgit.plugins.bash.lang.psi.impl.BashBaseStubElementImpl;
 import consulo.language.ast.ASTNode;
@@ -34,12 +35,8 @@ public class BashGenericCommandImpl extends BashBaseStubElementImpl<StubElement>
     }
 
     @Override
-    public boolean canNavigate() {
-        return false;
+    public NavigateOptions calcNavigateOptions() {
+        return NavigateOptions.NONE;
     }
 
-    @Override
-    public boolean canNavigateToSource() {
-        return false;
-    }
 }

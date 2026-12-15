@@ -17,6 +17,7 @@
  */
 package com.ansorgit.plugins.bash.lang.psi.impl;
 
+import consulo.navigation.NavigateOptions;
 import com.ansorgit.plugins.bash.lang.psi.api.BashKeyword;
 import consulo.annotation.access.RequiredReadAction;
 import consulo.annotation.access.RequiredWriteAction;
@@ -52,15 +53,8 @@ public abstract class BashKeywordDefaultImpl extends BashCompositeElement implem
     }
 
     @Override
-    @RequiredReadAction
-    public boolean canNavigate() {
-        return false;
-    }
-
-    @Override
-    @RequiredReadAction
-    public boolean canNavigateToSource() {
-        return false;
+    public NavigateOptions calcNavigateOptions() {
+        return NavigateOptions.NONE;
     }
 
     @Override

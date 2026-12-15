@@ -17,6 +17,10 @@
  ******************************************************************************/
 package com.ansorgit.plugins.bash.structureview;
 
+import consulo.util.concurrent.coroutine.Coroutine;
+import consulo.navigation.NavigationResult;
+import consulo.navigation.NavigationRequest;
+import consulo.navigation.NavigateOptions;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -111,20 +115,14 @@ class BashStructureViewElement implements StructureViewTreeElement {
     }
 
     @Override
-    @RequiredReadAction
-    public void navigate(boolean requestFocus) {
-        ((NavigationItem) myElement).navigate(requestFocus);
+    public Coroutine<NavigationRequest, NavigationResult> navigateAsync() {
+        return ((NavigationItem) myElement).navigateAsync();
     }
 
     @Override
     @RequiredReadAction
-    public boolean canNavigate() {
-        return ((NavigationItem) myElement).canNavigateToSource();
+    public NavigateOptions calcNavigateOptions() {
+        return ((NavigationItem) myElement).calcNavigateOptions();
     }
 
-    @Override
-    @RequiredReadAction
-    public boolean canNavigateToSource() {
-        return ((NavigationItem) myElement).canNavigateToSource();
-    }
 }

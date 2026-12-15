@@ -18,6 +18,8 @@
 
 package com.ansorgit.plugins.bash.lang.psi.impl.command;
 
+import consulo.annotation.access.RequiredReadAction;
+import consulo.navigation.NavigateOptions;
 import com.ansorgit.plugins.bash.lang.psi.BashVisitor;
 import com.ansorgit.plugins.bash.lang.psi.api.BashFileReference;
 import com.ansorgit.plugins.bash.lang.psi.api.command.BashIncludeCommand;
@@ -96,13 +98,9 @@ public class BashIncludeCommandImpl extends BashCommandImpl<BashIncludeCommandSt
     }
 
     @Override
-    public boolean canNavigate() {
-        return canNavigateToSource();
-    }
-
-    @Override
-    public boolean canNavigateToSource() {
-        return getFileReference().findReferencedFile() != null;
+    @RequiredReadAction
+    public NavigateOptions calcNavigateOptions() {
+        return NavigateOptions.of(getFileReference().findReferencedFile() != null);
     }
 
     @Override

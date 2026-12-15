@@ -17,6 +17,7 @@
  */
 package com.ansorgit.plugins.bash.lang.psi.impl.command;
 
+import consulo.navigation.NavigateOptions;
 import com.ansorgit.plugins.bash.lang.LanguageBuiltins;
 import com.ansorgit.plugins.bash.lang.parser.BashElementTypes;
 import com.ansorgit.plugins.bash.lang.psi.BashVisitor;
@@ -223,13 +224,9 @@ public class BashCommandImpl<T extends StubElement> extends BashBaseStubElementI
     }
 
     @Override
-    public boolean canNavigate() {
-        return isFunctionCall();
-    }
-
-    @Override
-    public boolean canNavigateToSource() {
-        return isFunctionCall();
+    @RequiredReadAction
+    public NavigateOptions calcNavigateOptions() {
+        return NavigateOptions.of(isFunctionCall());
     }
 
     @Override
